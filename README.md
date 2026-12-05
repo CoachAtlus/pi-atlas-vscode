@@ -21,7 +21,7 @@ You need **VS Code**, **Node.js** (on your PATH) and **Pi**.
    ```
 2. **Build the extension** from this repo:
    ```bash
-   git clone <this repo> && cd pi-atlas-vscode
+   git clone https://github.com/CoachAtlus/pi-atlas-vscode && cd pi-atlas-vscode
    npm install
    npx vsce package --allow-missing-repository --no-rewrite-relative-links -o pi-atlas.vsix
    ```
