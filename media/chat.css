@@ -396,3 +396,4 @@ details.toolgroup.running .gstate::before, details.tool.running .tstate::before 
 @media (prefers-reduced-motion: reduce) {
 	.status .dot, #activity .adot, details.toolgroup .gstate::before, details.tool .tstate::before { animation: none !important; }
 }
+#dialog { border-color: var(--vscode-charts-orange); } /* a question is "needs you": orange, like its dot */

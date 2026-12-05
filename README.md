@@ -4,11 +4,13 @@
 
 I built it to move from Cursor to Pi without working in a terminal. It covers the basics I care about and is easy to extend. Sharing it as it is.
 
-![A chat in Pi Atlas: the sessions sidebar on the left; on the right, a chat where Pi fixed a bug, with the edited file's diff open](docs/screenshots/chat.jpg)
+![Pi Atlas while Pi works: saved chats on the left, chat tabs across the top, and a chat with a folded tool call, a terminal card for npm test, and the activity panel showing two sub-agents and a build running, each with Stop](docs/screenshots/working.png)
 
-![Pi Atlas while it works: a terminal card for npm test, and the activity panel showing two sub-agents running in parallel with their current steps and a Stop button](docs/screenshots/activity.jpg)
+*While Pi works: two sub-agents and a build run in the panel above the message box, each with its current step and a Stop button. The tab and the sidebar show the chat as working; another chat finished while you were away (blue).*
 
-*Screenshots use a made-up sample project.*
+![A finished chat: the edited file's diff open under "Changed 1 file", and the model, effort, cost and context ring under the message box](docs/screenshots/done.png)
+
+*When it's done: each edit's diff, one click away. Screenshots use a made-up sample project; the tab strip is drawn around the extension's real views.*
 
 ## Install
 
