@@ -1,0 +1,85 @@
+{
+  "name": "pi-atlas-vscode",
+  "displayName": "Pi Atlas",
+  "description": "Chat with stock Pi (pi-coding-agent) in VS Code tabs, with a sidebar of saved sessions, over Pi's RPC mode.",
+  "version": "1.0.0",
+  "publisher": "chad-atlas",
+  "private": true,
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["AI", "Chat"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished", "onWebviewPanel:piAtlas.chat"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Pi runs commands and edits files in the workspace, so Pi Atlas only runs in trusted workspaces." }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "piAtlas", "title": "Pi", "icon": "media/pi-activity.svg" }
+      ]
+    },
+    "views": {
+      "piAtlas": [
+        { "id": "piAtlas.sessions", "name": "Sessions", "type": "webview" }
+      ]
+    },
+    "commands": [
+      { "command": "piAtlas.newChat", "title": "Pi: New Chat", "icon": "$(add)" },
+      { "command": "piAtlas.refreshSessions", "title": "Pi: Refresh Sessions", "icon": "$(refresh)" },
+      { "command": "piAtlas.renameSession", "title": "Rename" },
+      { "command": "piAtlas.trashSession", "title": "Move to Recycle Bin" },
+      { "command": "piAtlas.openSession", "title": "Pi: Open Session" },
+      { "command": "piAtlas.renameChat", "title": "Rename Pi Chat" },
+      { "command": "piAtlas.attachFile", "title": "Pi: Attach File to Active Chat" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "piAtlas.refreshSessions", "when": "view == piAtlas.sessions", "group": "navigation@1" }
+      ],
+      "editor/title/context": [
+        { "command": "piAtlas.renameChat", "when": "activeWebviewPanelId =~ /piAtlas.chat$/", "group": "1_pi@1" }
+      ],
+      "commandPalette": [
+        { "command": "piAtlas.openSession", "when": "false" },
+        { "command": "piAtlas.renameSession", "when": "false" },
+        { "command": "piAtlas.trashSession", "when": "false" }
+      ]
+    },
+    "keybindings": [
+      { "command": "piAtlas.newChat", "key": "ctrl+alt+n", "mac": "cmd+alt+n" }
+    ],
+    "configuration": {
+      "title": "Pi Atlas",
+      "properties": {
+        "piAtlas.cliPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to Pi's cli.js. Empty: found automatically from the global npm install, then `pi` on PATH. Machine setting only, so a repo's settings can't point it at another program."
+        },
+        "piAtlas.suggestNext": {
+          "type": "boolean",
+          "default": true,
+          "description": "After each reply, suggest a likely next message as the message box's grey placeholder (Tab to use it). One small extra call to the same model per reply."
+        },
+        "piAtlas.autoTitle": {
+          "type": "boolean",
+          "default": true,
+          "description": "After the first reply, name the chat with a short summary from the same model (one small extra call)."
+        },
+        "piAtlas.extraArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "scope": "machine",
+          "description": "Extra command-line arguments for Pi, e.g. [\"-e\", \"<path to a Pi extension>\"]. Machine setting only, so a repo's settings can't load extensions into Pi."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/vsce": "^3.2.0"
+  }
+}

@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+	display: flex; flex-direction: column;
+	font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); line-height: 1.4;
+	color: var(--vscode-foreground); background: transparent;
+}
+button, input { font: inherit; color: inherit; border: none; background: none; outline: none; padding: 0; }
+
+/* ---------- rows: New chat, Search and each session share one shape ---------- */
+#top { padding: 6px 0 2px; }
+#list { flex: 1; overflow-y: auto; padding-bottom: 10px; }
+.row {
+	display: flex; align-items: center; gap: 8px; width: calc(100% - 12px); height: 28px;
+	margin: 1px 6px; padding: 0 6px 0 8px; border-radius: 6px; cursor: pointer; text-align: left;
+	outline: 1px solid transparent; outline-offset: -1px;
+}
+.row:hover, .row.menu-open { background: var(--vscode-list-hoverBackground); outline-color: var(--vscode-contrastActiveBorder, transparent); }
+.row:focus-visible { outline-color: var(--vscode-focusBorder); }
+.row > i.codicon { flex: none; width: 16px; font-size: 15px; text-align: center; opacity: .85; }
+.row .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.key, .age { flex: none; font-size: .85em; color: var(--vscode-descriptionForeground); }
+.key { opacity: 0; transition: opacity .12s; }
+#new:hover .key, #new:focus-visible .key { opacity: .9; }
+
+#search { cursor: text; }
+#search:focus-within { background: var(--vscode-input-background); outline-color: var(--vscode-focusBorder); }
+#q { flex: 1; min-width: 0; height: 100%; color: var(--vscode-input-foreground, inherit); }
+#q::placeholder { color: var(--vscode-foreground); opacity: 1; }
+#q:focus::placeholder { color: var(--vscode-input-placeholderForeground); }
+
+/* ---------- groups and sessions ---------- */
+.group { padding: 14px 14px 5px; font-size: .85em; color: var(--vscode-descriptionForeground); user-select: none; }
+.session { color: var(--vscode-foreground); }
+.session .t { opacity: .92; }
+/* Selection is the row highlight plus a left bar, separate from the status dot. */
+.session.active { background: var(--vscode-list-inactiveSelectionBackground, var(--vscode-list-hoverBackground)); outline-color: var(--vscode-contrastActiveBorder, transparent); box-shadow: inset 2px 0 0 var(--vscode-focusBorder); }
+.session.active .t { opacity: 1; }
+.dot { flex: none; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
+.dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vscode-descriptionForeground); opacity: .45; }
+.dot.busy::before { width: 7px; height: 7px; opacity: 1; background: var(--vscode-charts-blue); animation: pulse 1.2s infinite ease-in-out; }
+.dot.ask::before { width: 7px; height: 7px; opacity: 1; background: var(--vscode-charts-yellow); border-radius: 2px; transform: rotate(45deg); }
+.dot.unread::before { width: 7px; height: 7px; opacity: 1; background: var(--vscode-charts-green); }
+.dot.openidle::before { width: 5px; height: 5px; opacity: 1; background: transparent; border: 1.5px solid var(--vscode-charts-blue); }
+.session.unread .t { font-weight: 600; opacity: 1; }
+.dot.err::before { width: 7px; height: 7px; opacity: 1; background: var(--vscode-charts-red); }
+@keyframes pulse { 50% { opacity: .25; transform: scale(.75); } }
+@media (prefers-reduced-motion: reduce) { .dot.busy::before { animation: none; } }
+
+.age { min-width: 22px; text-align: right; font-variant-numeric: tabular-nums; }
+.session .more { display: none; flex: none; width: 22px; height: 20px; border-radius: 4px; cursor: pointer; color: var(--vscode-icon-foreground, inherit); }
+.session .more:hover { background: var(--vscode-toolbar-hoverBackground); }
+.session:hover .age, .session:focus-within .age, .session.menu-open .age { display: none; }
+.session:hover .more, .session:focus-within .more, .session.menu-open .more { display: inline-flex; align-items: center; justify-content: center; }
+
+.empty { padding: 18px 14px; color: var(--vscode-descriptionForeground); }
+
+/* ---------- row menu ---------- */
+#menu {
+	position: fixed; z-index: 10; min-width: 170px; padding: 4px; border-radius: 6px;
+	color: var(--vscode-menu-foreground, var(--vscode-foreground));
+	background: var(--vscode-menu-background, var(--vscode-editorWidget-background));
+	border: 1px solid var(--vscode-menu-border, var(--vscode-widget-border, transparent));
+	box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, .3));
+}
+#menu[hidden] { display: none; }
+#menu:focus { outline: none; }
+#menu button { display: block; width: 100%; padding: 4px 10px; border-radius: 4px; text-align: left; cursor: pointer; white-space: nowrap; }
+#menu button:hover, #menu button:focus { background: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground)); color: var(--vscode-menu-selectionForeground, inherit); outline: 1px solid var(--vscode-contrastActiveBorder, transparent); outline-offset: -1px; }
+.t .fork { font-size: 12px; margin-right: 4px; vertical-align: -1px; opacity: .7; }
+.snip { padding: 0 8px 4px 34px; margin-top: -2px; font-size: .85em; color: var(--vscode-descriptionForeground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snip mark { background: var(--vscode-editor-findMatchHighlightBackground, rgba(234,92,0,.33)); color: inherit; border-radius: 2px; }
+
+/* Status system (matches the chat tab): only "working" moves. Spinning blue ring = working; orange dot = needs
+   you (a question or a permission); blue dot = finished, not yet viewed (title bold too); grey ring = open and
+   idle; small grey dot = closed; red = error. Selection is the row highlight, not a dot. */
+@keyframes spin { to { transform: rotate(360deg); } }
+.dot.busy::before { width: 6px; height: 6px; opacity: 1; background: transparent; border: 1.5px solid var(--vscode-charts-blue); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+.dot.ask::before { width: 7px; height: 7px; opacity: 1; background: var(--vscode-charts-orange); border-radius: 50%; transform: none; }
+.dot.unread::before { width: 7px; height: 7px; opacity: 1; background: var(--vscode-charts-blue); }
+.dot.openidle::before { width: 5px; height: 5px; opacity: .8; background: transparent; border: 1.5px solid var(--vscode-descriptionForeground); }
+@media (prefers-reduced-motion: reduce) { .dot.busy::before { animation: none; } }

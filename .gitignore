@@ -1,0 +1,6 @@
+node_modules/
+*.vsix
+test/fixtures/
+test/replay*.html
+test/sessions-dark.html
+test/sessions-light.html

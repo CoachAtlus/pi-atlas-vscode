@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi in VS Code</title>
+<style>
+/* VOICE: a short personal note to colleagues, plain and unsold.
+   IDEA: a well-set memo: what I built, why, what's in it, how to try it.
+   PICTURE: one screenshot of the extension in use.
+   COLOUR and TYPE: black on white (night: light on near-black), system sans, one link colour.
+   LAYOUT: one narrow column, the screenshot slightly wider than the text. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16181c,#e6e7e9);--soft:light-dark(#5a5f69,#a3a7ae);--rule:light-dark(#e3e5e8,#2a2d32);--link:light-dark(#0b5cad,#6cb6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,56px) 20px 64px}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.1;margin:0 0 14px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:17px;margin:32px 0 8px;font-weight:650}
+p{margin:0 0 12px}
+a{color:var(--link)}
+figure{margin:28px -40px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+figcaption{margin-top:8px;font-size:13px;color:var(--soft);padding:0 40px}
+ul,ol{margin:0;padding-left:1.2em}
+li{margin:5px 0}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:light-dark(#f2f3f5,#1d1f23);padding:1px 5px;border-radius:4px}
+.note{font-size:13px;color:var(--soft);border-top:1px solid var(--rule);margin-top:36px;padding-top:12px}
+@media(max-width:800px){figure{margin:24px 0}figcaption{padding:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pi in VS Code</h1>
+  <p>I'm moving from Cursor to <a href="https://pi.dev">Pi</a>. I've always worked in VS Code and didn't want to live in a terminal, so I built a small extension with the basic features I care about. It runs stock Pi underneath, and it's easy to extend.</p>
+  <p>Sharing it as it is, in case it's useful, before I start testing it myself. I'll let you know how it goes.</p>
+
+  <figure>
+    <img src="diff.jpg" width="1084" height="851" alt="The extension in VS Code: a list of saved chats on the left; on the right, a chat where Pi read a file, edited it (a red and green diff is open) and ran it, then summarised the fix.">
+    <figcaption>Saved chats on the left, a chat on the right with one of Pi's edits opened. Sample project.</figcaption>
+  </figure>
+
+  <h2>What's in it</h2>
+  <ul>
+    <li>Chats in editor tabs; saved sessions in a sidebar, with search.</li>
+    <li>Model, effort and context usage under the message box.</li>
+    <li>Tool calls fold into one line; open one to see its input, output or diff.</li>
+    <li>A small status pill for anything long-running (commands, other agents' CLIs, sub-agents); click it for details and Stop.</li>
+    <li>Edit or fork from any earlier message.</li>
+    <li><code>!command</code> runs a terminal command in the chat.</li>
+  </ul>
+
+  <h2>To try it</h2>
+  <ol>
+    <li>Install Pi (<code>npm install -g @earendil-works/pi-coding-agent</code>) and sign it in to a model provider.</li>
+    <li>Get the repo from me, then <code>npm install</code> and <code>npx vsce package --allow-missing-repository --no-rewrite-relative-links -o pi-atlas.vsix</code>.</li>
+    <li><code>code --install-extension</code> on the file it makes, then reload VS Code.</li>
+  </ol>
+
+  <p class="note">Pi runs commands without asking first, so treat it like any coding agent with shell access. Plain JavaScript, no build step; some ideas borrowed from other MIT-licensed Pi extensions, credited in the repo.</p>
+</main>
+</body>
+</html>
